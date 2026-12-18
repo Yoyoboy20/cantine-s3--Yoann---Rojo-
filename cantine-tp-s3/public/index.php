@@ -7,6 +7,39 @@ use App\Database;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
+function calculerMontant(
+    int $couverts,
+    DateTimeImmutable $debut,
+    DateTimeImmutable $fin,
+    int $prixCouvert,
+    DateTimeImmutable $dateJour
+): int {
+    $nombreJours = (int) $debut->diff($fin)->format('%a') + 1;
+    $nombreRepas = $couverts * $nombreJours;
+    $prixBase = $nombreRepas * $prixCouvert;
+
+    $ecart = (int) $dateJour->diff($debut)->format('%r%a');
+    $montant = $prixBase;
+
+    // R5 : majoration de 10 % si le début est dans 2 à 4 jours.
+    if ($ecart >= 2 && $ecart <= 4) {
+        $montant += intdiv($prixBase * 10, 100);
+    }
+
+    // R6 : remise de 10 % à partir de 100 repas.
+    if ($nombreRepas >= 100) {
+        $montant -= intdiv($montant * 10, 100);
+    }
+
+    // R7 : arrondi à la centaine supérieure.
+    $reste = $montant % 100;
+    if ($reste !== 0) {
+        $montant += 100 - $reste;
+    }
+
+    return $montant;
+}
+
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
 
@@ -137,13 +170,25 @@ Flight::route('POST /reserver', function () {
         }
     }
 
-    // Insérer seulement après la réussite de tous les contrôles.
+    // Enregistrer seulement après la réussite de tous les contrôles.
     if ($message === null) {
+        $prixMenu = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $prixMenu->execute([':code' => $menu]);
+        $prixCouvert = (int) $prixMenu->fetchColumn();
+
+        $montant = calculerMontant(
+            (int) $couvertsTexte,
+            $debut,
+            $fin,
+            $prixCouvert,
+            $dateJourObjet
+        );
+
         $insertion = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
              VALUES
-                (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+                (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
         );
 
         $insertion->execute([
@@ -152,10 +197,12 @@ Flight::route('POST /reserver', function () {
             ':couverts' => (int) $couvertsTexte,
             ':date_debut' => $dateDebutTexte,
             ':date_fin' => $dateFinTexte,
+            ':montant' => $montant,
             ':date_reservation' => $dateJour,
         ]);
 
-        $message = 'Réservation enregistrée avec succès.';
+        $montantAffiche = number_format($montant, 0, ',', ' ');
+        $message = "Réservation enregistrée avec succès. Montant : $montantAffiche Ar.";
     } else {
         $type = 'erreur';
     }
