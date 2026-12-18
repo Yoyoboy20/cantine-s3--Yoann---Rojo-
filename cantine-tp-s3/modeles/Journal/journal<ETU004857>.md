@@ -1,4 +1,4 @@
-# Journal de travail : ETU<numéro>
+# Journal de travail : ETU<004857>
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
@@ -14,9 +14,9 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 18 13:39:32|Dépôt public créé, premier commit « Projet de départ » |e49765d9c272541390d91afb4b813e73618bcc3a | Page d'accueil affichée | |
-| | | | | |
-| | | | | |
+| 2026-12-18 18 13:39:32 | Dépôt public créé, premier commit « Projet de départ » | e49765d9c272541390d91afb4b813e73618bcc3a | Page d'accueil affichée |Yoann a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations | |
+| 2026-12-18 18 14:42:32|route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur | 076cf82b2a682fa4d76e43bae3d5a2f3ec342cd9 |N1-09, N1-17 | |
+| 2026-12-18 18 13:39:32| | | | |
 
 ## Difficultés rencontrées
 

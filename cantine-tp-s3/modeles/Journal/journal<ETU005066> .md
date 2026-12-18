@@ -1,4 +1,4 @@
-# Journal de travail : ETU<numéro>
+# Journal de travail : ETU<005066>
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
