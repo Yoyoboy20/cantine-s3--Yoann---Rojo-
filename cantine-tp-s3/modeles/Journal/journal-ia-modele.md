@@ -13,8 +13,9 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 |2026-12-18 18 14:16:32 |github copilot |Quelles étapes dois-je suivre pour créer la route POST /reserver dans mon projet PHP avec Flight? | Gardée. Ca a resume de T1 en quelques etapes claires.| | |
-| 2 | | | | | | |
+| 1 |2026-12-18 14:16 |github copilot |Quelles étapes dois-je suivre pour créer la route POST /reserver dans mon projet PHP avec Flight? | Gardee. Ca a resume de T1 en quelques etapes claires.|elle mentionne la route, les contrôles R1 à R4 |076cf82b2a682fa4d76e43bae3d5a2f3ec342cd9 |
+| 2 | 2026-12-18 15:02 |github copilot |Aide moi pour intégrer les validations R1 et R2 dans la route de réservation | Gardee. Les vérifications sont sur toutes les caracteristiques dont j'ai besoin.| logique relue par rapport aux critères R1 et R2. Jeux N1 à tester. | 7cec14f22e9857f6919c5debb549664336f53105|
+| 3 |github copilot | | | | | |
 
 ## Bilan personnel
 
